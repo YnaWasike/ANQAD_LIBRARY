@@ -1,0 +1,25 @@
+{
+    'name': 'Anqad Library',
+    'version': '19.0.1.0.0',
+    'author': 'Wasike Ynnah',
+    'category': 'Library',
+    'summary': 'Library Management System',
+    'depends': ['base', 'web', 'mail'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/sequences.xml',
+        'views/library_author_views.xml',
+        'views/library_book_views.xml',
+        'views/library_member_views.xml',
+        'views/library_borrow_views.xml',
+        'views/library_menus.xml',
+        'report/borrow_report.xml',
+        'data/cron.xml',
+    ],
+    'demo': [
+        'demo/demo_data.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_borrow_report" model="ir.actions.report">
+        <field name="name">Borrow Receipt</field>
+        <field name="model">library.borrow</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">anqad_library_ynnah.report_borrow</field>
+        <field name="report_file">anqad_library_ynnah.report_borrow</field>
+        <field name="print_report_name">'Borrow Receipt - %s' % (object.borrow_date)</field>
+        <field name="binding_model_id" ref="model_library_borrow"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_borrow">
+        <t t-foreach="docs" t-as="borrow">
+            <div class="page" style="padding: 2cm; font-family: 'Arial', sans-serif;">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h1 style="color: #2c3e50;">Library Borrow Receipt</h1>
+                    <hr style="border: 1px solid #3498db;"/>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>Transaction Details</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr><td style="padding: 8px;"><strong>Borrow Date:</strong></td><td><span t-field="borrow.borrow_date"/></td></tr>
+                        <tr><td style="padding: 8px;"><strong>Due Date:</strong></td><td><span t-field="borrow.due_date"/></td></tr>
+                        <tr><td style="padding: 8px;"><strong>Status:</strong></td><td><span t-field="borrow.state"/></td></tr>
+                        <tr t-if="borrow.return_date"><td style="padding: 8px;"><strong>Return Date:</strong></td><td><span t-field="borrow.return_date"/></td></tr>
+                    </table>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>Book Details</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr><td style="padding: 8px;"><strong>Title:</strong></td><td><span t-field="borrow.book_id.title"/></td></tr>
+                        <tr><td style="padding: 8px;"><strong>Author:</strong></td><td><span t-field="borrow.book_id.author_id.name"/></td></tr>
+                        <tr><td style="padding: 8px;"><strong>ISBN:</strong></td><td><span t-field="borrow.book_id.isbn"/></td></tr>
+                    </table>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>Member Details</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr><td style="padding: 8px;"><strong>Name:</strong></td><td><span t-field="borrow.member_id.name"/></td></tr>
+                        <tr><td style="padding: 8px;"><strong>Member ID:</strong></td><td><span t-field="borrow.member_id.member_id"/></td></tr>
+                        <tr><td style="padding: 8px;"><strong>Email:</strong></td><td><span t-field="borrow.member_id.email"/></td></tr>
+                        <tr><td style="padding: 8px;"><strong>Phone:</strong></td><td><span t-field="borrow.member_id.phone"/></td></tr>
+                    </table>
+                </div>
+
+                <div style="margin-top: 50px; text-align: center; border-top: 1px solid #ddd; padding-top: 20px;">
+                    <p style="color: #7f8c8d;">Thank you for using the library! Please return books on time.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

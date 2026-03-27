@@ -1,0 +1,10 @@
+services:
+  db:
+    networks:
+      - odoo_network
+  web:
+    networks:
+      - odoo_network
+networks:
+  odoo_network:
+    driver: bridge

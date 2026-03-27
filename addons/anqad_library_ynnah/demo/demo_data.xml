@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Authors -->
+    <record id="demo_author_1" model="library.author">
+        <field name="name">George Orwell</field>
+        <field name="email">george@example.com</field>
+        <field name="active">True</field>
+    </record>
+    <record id="demo_author_2" model="library.author">
+        <field name="name">Jane Austen</field>
+        <field name="email">jane@example.com</field>
+        <field name="active">True</field>
+    </record>
+    <record id="demo_author_3" model="library.author">
+        <field name="name">Yuval Noah Harari</field>
+        <field name="email">yuval@example.com</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Books -->
+    <record id="demo_book_1" model="library.book">
+        <field name="title">1984</field>
+        <field name="isbn">9780451524935</field>
+        <field name="author_id" ref="demo_author_1"/>
+        <field name="genre">fiction</field>
+        <field name="publish_date">1949-06-08</field>
+        <field name="available_copies">3</field>
+        <field name="state">available</field>
+    </record>
+    <record id="demo_book_2" model="library.book">
+        <field name="title">Pride and Prejudice</field>
+        <field name="isbn">9780141439518</field>
+        <field name="author_id" ref="demo_author_2"/>
+        <field name="genre">fiction</field>
+        <field name="publish_date">1813-01-28</field>
+        <field name="available_copies">2</field>
+        <field name="state">available</field>
+    </record>
+    <record id="demo_book_3" model="library.book">
+        <field name="title">Sapiens: A Brief History of Humankind</field>
+        <field name="isbn">9780062316097</field>
+        <field name="author_id" ref="demo_author_3"/>
+        <field name="genre">non_fiction</field>
+        <field name="publish_date">2011-01-01</field>
+        <field name="available_copies">5</field>
+        <field name="state">available</field>
+    </record>
+
+    <!-- Members -->
+    <record id="demo_member_1" model="library.member">
+        <field name="name">John Doe</field>
+        <field name="phone">+1234567890</field>
+        <field name="email">john@example.com</field>
+        <field name="join_date">2024-01-15</field>
+        <field name="active">True</field>
+    </record>
+    <record id="demo_member_2" model="library.member">
+        <field name="name">Jane Smith</field>
+        <field name="phone">+1987654321</field>
+        <field name="email">jane@example.com</field>
+        <field name="join_date">2024-02-01</field>
+        <field name="active">True</field>
+    </record>
+    <record id="demo_member_3" model="library.member">
+        <field name="name">Bob Williams</field>
+        <field name="phone">+1555666777</field>
+        <field name="email">bob@example.com</field>
+        <field name="join_date">2024-03-01</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Borrows -->
+    <record id="demo_borrow_1" model="library.borrow">
+        <field name="book_id" ref="demo_book_1"/>
+        <field name="member_id" ref="demo_member_1"/>
+        <field name="borrow_date">2026-03-20</field>
+        <field name="due_date">2026-04-03</field>
+        <field name="state">active</field>
+    </record>
+    <record id="demo_borrow_2" model="library.borrow">
+        <field name="book_id" ref="demo_book_2"/>
+        <field name="member_id" ref="demo_member_2"/>
+        <field name="borrow_date">2026-03-22</field>
+        <field name="due_date">2026-04-05</field>
+        <field name="state">active</field>
+    </record>
+    <record id="demo_borrow_3" model="library.borrow">
+        <field name="book_id" ref="demo_book_1"/>
+        <field name="member_id" ref="demo_member_3"/>
+        <field name="borrow_date">2026-03-10</field>
+        <field name="due_date">2026-03-24</field>
+        <field name="return_date">2026-03-23</field>
+        <field name="state">returned</field>
+    </record>
+    <record id="demo_borrow_4" model="library.borrow">
+        <field name="book_id" ref="demo_book_3"/>
+        <field name="member_id" ref="demo_member_1"/>
+        <field name="borrow_date">2026-03-05</field>
+        <field name="due_date">2026-03-19</field>
+        <field name="state">overdue</field>
+    </record>
+</odoo>
